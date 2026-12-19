@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VolleyScore KOALA V34 — Esultanze a schermo intero</title>
+<title>VolleyScore KOALA V34 Christmas Edition — Esultanze a schermo intero</title>
 <style>
 :root{
   --bg:#03163c;
@@ -608,6 +608,51 @@ footer button{padding:5px 9px;font-size:clamp(12px,1.12vw,20px)}
 @media (max-width:620px){.koala-celebration-main{font-size:clamp(48px,12.5vw,95px)}
  .koala-celebration-icon{font-size:clamp(55px,15vh,100px)}}
 @media(prefers-reduced-motion:reduce){.koala-celebration-rays,.koala-celebration-sparks i,.koala-celebration-icon,.koala-celebration-main{animation:none!important}}
+
+/* V34 CHRISTMAS EDITION: solo decorazioni, senza modificare la V34 originale */
+#leftTeam::after,#rightTeam::after{position:absolute;z-index:6;bottom:clamp(7px,1.3vh,17px);
+ font-size:clamp(25px,3.8vw,60px);filter:drop-shadow(0 3px 5px #0008);
+ content:'🎅';pointer-events:none;animation:xmasHatFloat 2.8s ease-in-out infinite alternate}
+#leftTeam::after{right:clamp(8px,1.4vw,25px)}
+#rightTeam::after{left:clamp(8px,1.4vw,25px);content:'❄️';animation-delay:-1s}
+@keyframes xmasHatFloat{to{transform:translateY(-5px) rotate(7deg)}}
+/* Un sottile filo di luci sull'intestazione: non copre nomi né punteggi. */
+header::after{content:'';position:absolute;z-index:2;pointer-events:none;left:8px;right:8px;bottom:0;height:5px;
+ background:repeating-linear-gradient(90deg,#ffdf40 0 14px,#24e38a 14px 28px,#ed4583 28px 42px,#6feaff 42px 56px);
+ border-radius:99px;box-shadow:0 0 9px #ffe45c6b}
+/* L'intervallo invernale occupa l'intero schermo. */
+#intermezzo{background:radial-gradient(ellipse at 50% 80%,#205c97 0%,#092a65 45%,#020a25 100%)}
+#intermezzo .arena-heading{color:#fff3ae;text-shadow:0 0 22px #ffcf52aa,0 5px 20px #000}
+#intermezzo .arena-counter{color:#fff0a0}
+#intermezzo .stadium-scene{border:3px solid #f4e3a7;border-radius:20px;
+ background:radial-gradient(ellipse at 50% 80%,#2c7d9d 0%,#0d386f 60%,#041a3a 100%);
+ box-shadow:inset 0 0 35px #06192f,0 0 25px #eaf5ff47}
+#intermezzo .stadium-floor{height:17%;background:linear-gradient(180deg,#effbff,#b9dbef);border-top:4px solid #fff}
+#intermezzo .stadium-net{display:none}
+#intermezzo .stadium-beam{opacity:.27}
+.xmas-ornament-line{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-evenly;
+ align-items:flex-start;height:30px;background:linear-gradient(180deg,#041c38,#071f43a0);border-bottom:2px solid #d5efc680}
+.xmas-light{width:clamp(9px,1.45vw,18px);height:clamp(12px,1.8vw,23px);border-radius:55% 55% 50% 50%;
+ background:var(--bulb);box-shadow:0 0 16px 5px var(--glow);animation:xmasBlink 1.15s ease-in-out infinite alternate;
+ animation-delay:var(--delay)}
+@keyframes xmasBlink{from{filter:brightness(.5);opacity:.65}to{filter:brightness(1.7);opacity:1}}
+.xmas-tree{position:absolute;z-index:2;bottom:10%;font-size:clamp(85px,15vw,210px);line-height:1;
+ filter:drop-shadow(0 5px 10px #0009);pointer-events:none}
+.xmas-tree.left{left:4%}.xmas-tree.right{right:4%}
+.xmas-presents{position:absolute;z-index:3;bottom:10%;left:0;right:0;display:flex;justify-content:center;gap:8vw;
+ font-size:clamp(37px,5vw,75px);pointer-events:none}
+.xmas-presents span:nth-child(2){animation:xmasGiftBounce 1.6s ease-in-out infinite alternate}
+@keyframes xmasGiftBounce{to{transform:translateY(-9px) rotate(-6deg)}}
+#intermezzo .stadium-ball{z-index:5;border:0;background:none;box-shadow:none;
+ font-size:clamp(43px,6.6vw,86px);width:clamp(50px,8vw,105px);height:clamp(50px,8vw,105px)}
+.xmas-flake{position:absolute;z-index:4;pointer-events:none;color:#f2fbff;
+ font-size:var(--size);text-shadow:0 0 10px #ffffff90;opacity:var(--opacity);will-change:transform}
+.xmas-banner{font-weight:900;color:#ffefba;font-size:clamp(13px,1.6vw,24px);
+ letter-spacing:.13em;text-shadow:0 0 15px #fff2a288}
+@media (max-width:680px){#leftTeam::after,#rightTeam::after{font-size:26px}
+ .xmas-tree{font-size:80px}.xmas-presents{font-size:40px}
+ .xmas-banner{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.xmas-light,.xmas-presents span,#leftTeam::after,#rightTeam::after{animation:none}}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -720,13 +765,31 @@ footer button{padding:5px 9px;font-size:clamp(12px,1.12vw,20px)}
 
 <!-- V29: nuovo intermezzo STADIUM LIGHTS animato via JavaScript -->
 <div id="intermezzo" hidden role="dialog" aria-modal="true" aria-label="Animazione fine set" tabindex="0">
-  <div class="arena-heading">🏐 INTERVALLO DI GIOCO</div>
-  <div class="stadium-scene" id="stadiumScene" aria-label="Pallone animato sopra la rete">
+  <div class="arena-heading">🎄 INTERVALLO DI NATALE 🎄</div>
+  <div class="xmas-banner">✨ BUONE FESTE DA VOLLEYSCORE KOALA ✨</div>
+  <div class="stadium-scene" id="stadiumScene" aria-label="Animazione natalizia con alberi, pacchi regalo, luci e neve">
     <div class="stadium-beam" id="stadiumBeamA"></div>
     <div class="stadium-beam" id="stadiumBeamB"></div>
+    <div class="xmas-ornament-line" aria-hidden="true">
+      <i class="xmas-light" style="--bulb:#ff5858;--glow:#ff585888;--delay:-0.00s"></i>
+      <i class="xmas-light" style="--bulb:#ffe679;--glow:#ffe67988;--delay:-0.23s"></i>
+      <i class="xmas-light" style="--bulb:#44f7ae;--glow:#44f7ae88;--delay:-0.46s"></i>
+      <i class="xmas-light" style="--bulb:#70cbff;--glow:#70cbff88;--delay:-0.69s"></i>
+      <i class="xmas-light" style="--bulb:#ff6bd9;--glow:#ff6bd988;--delay:-0.92s"></i>
+      <i class="xmas-light" style="--bulb:#ffe679;--glow:#ffe67988;--delay:-1.15s"></i>
+      <i class="xmas-light" style="--bulb:#ff5858;--glow:#ff585888;--delay:-1.38s"></i>
+      <i class="xmas-light" style="--bulb:#5df4b2;--glow:#5df4b288;--delay:-1.61s"></i>
+      <i class="xmas-light" style="--bulb:#8ecaff;--glow:#8ecaff88;--delay:-1.84s"></i>
+      <i class="xmas-light" style="--bulb:#ff6bd9;--glow:#ff6bd988;--delay:-2.07s"></i>
+      <i class="xmas-light" style="--bulb:#ffe679;--glow:#ffe67988;--delay:-2.30s"></i>
+      <i class="xmas-light" style="--bulb:#5df4b2;--glow:#5df4b288;--delay:-2.53s"></i>
+    </div>
     <div class="stadium-floor"></div>
-    <div class="stadium-net"></div>
-    <div class="stadium-ball" id="stadiumBall">🏐</div>
+    <div class="xmas-tree left" aria-hidden="true">🎄</div>
+    <div class="xmas-tree right" aria-hidden="true">🎄</div>
+    <div class="xmas-presents" aria-hidden="true"><span>🎁</span><span>🎁</span><span>🎁</span></div>
+    <div id="xmasSnow" aria-hidden="true"></div>
+    <div class="stadium-ball" id="stadiumBall">🎁</div>
   </div>
   <div class="arena-set" id="arenaSet">SET 1 TERMINATO</div>
   <div class="arena-score" id="arenaScore"></div>
@@ -949,6 +1012,15 @@ function snapshot(){
 
 function resetTimeouts(){ state.timeouts=[[false,false],[false,false]]; }
 
+// V34 Christmas: neve in movimento calcolata in JavaScript anche su Chrome.
+const xmasSnowContainer=document.getElementById('xmasSnow');
+const xmasFlakes=Array.from({length:24},(_,i)=>{
+  const flake=document.createElement('span');flake.className='xmas-flake';flake.textContent=i%3===0?'✦':'❄';
+  flake.style.setProperty('--size',(11+(i*7)%17)+'px');
+  flake.style.setProperty('--opacity',(0.48+(i%6)*0.08).toFixed(2));
+  xmasSnowContainer.appendChild(flake);
+  return {el:flake,start:(i*41.7)%100,speed:8+(i*13)%16,drift:(i*17)%40};
+});
 // V29: animazione autonoma con requestAnimationFrame + fallback timer.
 // Il movimento non dipende da CSS keyframes, media query o MP3.
 let arenaTicker=null;
@@ -979,6 +1051,11 @@ function animateStadium(){
   ball.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(elapsed*190).toFixed(1)}deg)`;
   $('stadiumBeamA').style.transform=`rotate(${(-25+23*Math.sin(elapsed*0.9)).toFixed(1)}deg)`;
   $('stadiumBeamB').style.transform=`rotate(${(25+23*Math.sin(elapsed*0.85+1.2)).toFixed(1)}deg)`;
+  for(const snow of xmasFlakes){
+    const yy=((elapsed*snow.speed+snow.start*3.1)%(scene.clientHeight+30))-25;
+    const xx=scene.clientWidth*snow.start/100+Math.sin(elapsed*.6+snow.start)*snow.drift;
+    snow.el.style.transform=`translate3d(${xx.toFixed(1)}px,${yy.toFixed(1)}px,0)`;
+  }
   arenaFrame=requestAnimationFrame(animateStadium);
 }
 function openArena(){
@@ -1032,7 +1109,7 @@ function completeSet(winnerIndex){
   }
   state.awaitingNextSet=true;
   clearMsg();
-  // Il risultato finale resta visibile per 8 secondi prima dell'intervallo.
+  // Il risultato finale resta visibile per 4 secondi prima dell'intervallo.
   closeArena();
   pendingArenaTimer=setTimeout(()=>{
     pendingArenaTimer=null;
@@ -1041,7 +1118,7 @@ function completeSet(winnerIndex){
     // L'animazione non dipende da audio, MP3 o autorizzazioni del browser.
     try{document.dispatchEvent(new CustomEvent('koala-timeout-music',{detail:{action:'play'}}));}
     catch(err){console.warn('Musica intervallo non disponibile:',err);}
-  },8000);
+  },4000);
 }
 
 function point(teamIndex){

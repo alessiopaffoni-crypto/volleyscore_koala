@@ -1,4 +1,4 @@
-const CACHE_NAME = 'volleyscore-koala-offline-music-v34';
+const CACHE_NAME = 'volleyscore-koala-offline-music-v34-christmas';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
